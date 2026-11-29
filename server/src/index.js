@@ -5,7 +5,12 @@ import api from "./routes/api.js";
 import "./db.js";
 
 const app = express();
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://grid-asset.vercel.app"
+  ]
+}));
 app.use(express.json({ limit:"1mb" }));
 app.use("/api", api);
 app.use((err,_req,res,_next) => {
