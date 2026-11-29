@@ -1,3 +1,11 @@
+## Live Demo
+
+**Live Application:** https://grid-asset.vercel.app
+
+**Backend API:** https://gridasset-api.onrender.com/api/assets
+
+**GitHub Repository:** https://github.com/deshdeepak30-dev/GridAsset
+
 # GridAsset — Electrical Utility Asset Inventory & Maintenance Planner
 
 GridAsset is a working full-stack prototype for managing electrical utility assets, recording maintenance, and producing explainable maintenance/replacement priorities.

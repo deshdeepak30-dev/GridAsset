@@ -17,3 +17,27 @@ I reviewed and edited the project during development. I ran the frontend and bac
 The risk scores and sample asset data are illustrative and are not certified engineering assessments. The application was manually exercised, but this does not imply comprehensive automated testing, security review, or production validation.
 
 AI assistance supported development; the final project was reviewed and tested locally by me.
+
+## Deployment and Verification
+
+The application is deployed with the frontend hosted on Vercel
+and the backend hosted on Render.
+
+Live application: https://grid-asset.vercel.app
+
+The deployed application was manually verified for the following:
+
+- Dashboard loads and displays asset information.
+- Asset inventory loads data from the backend.
+- Priority Planner opens correctly.
+- Maintenance records can be added and viewed.
+- A newly added maintenance record remains visible after refreshing.
+- CSV export downloads successfully.
+- Application pages continue to work after refreshing.
+
+These checks were performed manually. They do not constitute
+comprehensive automated testing or validation of the risk model.
+
+The application uses SQLite for data persistence. The current
+Render free-service filesystem may be ephemeral, so database
+changes may not survive service restarts or redeployments.
