@@ -1,43 +1,62 @@
 # AI Usage Note
 
-## AI tools used
-ChatGPT was used as an assistance tool during development.
+## 1. AI Tools Used
 
-## Areas where AI assistance was used
-- Guidance for scaffolding the React frontend and Node.js/Express backend.
-- Assistance with SQLite database setup and API implementation.
-- Guidance on the asset risk-prioritisation logic and its explanation.
-- Assistance with debugging and improving the maintenance-record workflow.
-- Help preparing and reviewing project documentation.
+ChatGPT (OpenAI) was used as an AI development assistant throughout the development of GridAsset.
 
-## Human review and manual verification
-I reviewed and edited the project during development. I ran the frontend and backend locally and manually exercised the dashboard, added a maintenance record, refreshed the application to check that the record persisted, and exported maintenance data to CSV. The maintenance API was also updated to save the record in a database transaction and update the asset's next maintenance date when a next due date is supplied.
+It provided assistance in the following areas:
 
-## Limitations
-The risk scores and sample asset data are illustrative and are not certified engineering assessments. The application was manually exercised, but this does not imply comprehensive automated testing, security review, or production validation.
+- **Project structure:** Guidance on organizing the React + Vite frontend and Node.js + Express backend.
+- **Backend development:** Assistance with REST API implementation, SQLite database operations and maintenance-record handling.
+- **Risk calculation:** Guidance on implementing and understanding the Probability of Failure (PoF), Consequence of Failure (CoF), and asset risk-prioritization logic.
+- **Debugging:** Assistance in identifying and resolving issues involving API communication, maintenance-record creation, database updates and application behaviour.
+- **Documentation:** Assistance in preparing the README, research note and this AI usage disclosure.
+- **Deployment:** Guidance on GitHub repository setup, Render backend deployment, Vercel frontend deployment, environment variables, CORS configuration and deployment troubleshooting.
 
-AI assistance supported development; the final project was reviewed and tested locally by me.
+## 2. Work Reviewed and Decisions Made
 
-## Deployment and Verification
+AI-generated suggestions and code were reviewed and adapted during development. The application was run locally and its main screens and workflows were manually exercised.
 
-The application is deployed with the frontend hosted on Vercel
-and the backend hosted on Render.
+The following implementation decisions were reviewed:
 
-Live application: https://grid-asset.vercel.app
+- React + Vite was used to build the frontend.
+- Node.js + Express was used to provide backend APIs.
+- SQLite was selected for storing asset and maintenance records.
+- Risk calculation was kept in a separate backend service rather than being calculated only in the browser.
+- The application uses a PoF × CoF approach to prioritize assets based on their risk scores.
 
-The deployed application was manually verified for the following:
+A simpler prototype could have used hard-coded in-memory records or performed risk calculations entirely in the frontend. SQLite and a separate backend risk engine were used to provide centralized data handling and consistent risk calculations across the application.
+
+## 3. Verification Performed
+
+The application was manually checked locally and after deployment.
+
+The following workflows were exercised:
 
 - Dashboard loads and displays asset information.
-- Asset inventory loads data from the backend.
-- Priority Planner opens correctly.
+- Asset inventory retrieves data from the backend.
+- Asset creation and inventory listing.
+- Priority Planner displays risk-based prioritization.
+- Asset details and maintenance history.
 - Maintenance records can be added and viewed.
-- A newly added maintenance record remains visible after refreshing.
+- A newly added maintenance record remains visible after refreshing the deployed application.
 - CSV export downloads successfully.
 - Application pages continue to work after refreshing.
 
-These checks were performed manually. They do not constitute
-comprehensive automated testing or validation of the risk model.
+The frontend is deployed on Vercel and the backend is deployed on Render.
 
-The application uses SQLite for data persistence. The current
-Render free-service filesystem may be ephemeral, so database
-changes may not survive service restarts or redeployments.
+**Live Application:** https://grid-asset.vercel.app
+
+**GitHub Repository:** https://github.com/deshdeepak30-dev/GridAsset
+
+## 4. Limitations
+
+The application uses synthetic sample data and illustrative risk weights and thresholds. The risk index is a prototype prioritization aid, not a statistically calibrated probability of failure or a substitute for qualified utility-engineering judgement.
+
+The application uses SQLite for data persistence. The current Render free-service filesystem may be ephemeral, so database changes may not survive service restarts or redeployments.
+
+The verification described above was performed manually. It does not represent a comprehensive automated test suite, production security review, load test or independent engineering validation.
+
+## 5. Developer Responsibility
+
+AI was used as a supporting tool for development and problem-solving. The developer reviewed and adapted its suggestions and is responsible for understanding and explaining the submitted implementation, including the application architecture, database structure, API routes, risk formula, assumptions, design decisions and limitations.
